@@ -16,6 +16,10 @@ Rails.application.routes.draw do
     get "claim", to: "claim#show"
   end
 
+  namespace :internal do
+    post "render/:device_id", to: "renders#create", as: :render_device
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   root to: "rails/health#show"

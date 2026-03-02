@@ -1,0 +1,39 @@
+<div style="display: flex; flex-direction: column; height: 480px; padding: 24px;">
+
+  <div style="font-size: 18px; font-weight: bold; margin-bottom: 16px; border-bottom: 2px solid black; padding-bottom: 8px;">
+    Bus Arrivals
+  </div>
+
+  <% @device.widgets.select { |w| w.widget_type == "bus_timing" }.each do |widget| %>
+    <% data = @widget_data[widget.id] %>
+    <% next unless data %>
+
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 14px; font-weight: bold; margin-bottom: 8px;">
+        Bus <%= widget.config["service_no"] %> — Stop <%= widget.config["bus_stop_id"] %>
+      </div>
+
+      <% arrivals = data["arrivals"] || [] %>
+      <% if arrivals.empty? %>
+        <div style="font-size: 16px; font-style: italic;">No arrivals</div>
+      <% else %>
+        <% arrivals.first(3).each_with_index do |arrival, idx| %>
+          <div style="display: flex; align-items: baseline; margin-bottom: 6px;">
+            <span style="font-size: 32px; font-weight: bold; min-width: 80px;">
+              <%= arrival["minutes_away"].to_i %><span style="font-size: 16px;">min</span>
+            </span>
+            <% if idx == 0 %>
+              <span style="font-size: 12px; margin-left: 8px;">
+                (arriving ~<%= (Time.current + arrival["minutes_away"].to_f.minutes).strftime("%H:%M") %>)
+              </span>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div style="margin-top: auto; font-size: 10px; text-align: right; color: #555;">
+    Updated <%= Time.current.strftime("%H:%M:%S") %>
+  </div>
+</div>

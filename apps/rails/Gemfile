@@ -16,6 +16,7 @@ gem "devise"
 # Background jobs
 gem "sidekiq"
 gem "sidekiq-cron"
+gem "redis"
 
 # HTTP client (for CF KV + R2 + bus API calls)
 gem "httpx"

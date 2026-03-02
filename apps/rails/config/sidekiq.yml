@@ -1,0 +1,11 @@
+:concurrency: 8
+:queues:
+  - [critical, 3]
+  - [default, 2]
+  - [low, 1]
+
+:schedule:
+  scheduler_job:
+    cron: "*/30 * * * * *"
+    class: SchedulerJob
+    queue: critical
