@@ -1,0 +1,29 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  mac_address: MyString
+  api_key: MyString
+  name: MyString
+  user: one
+  refresh_interval_seconds: 1
+  timezone: MyString
+  last_seen_at: 2026-03-02 16:45:04
+  last_rendered_at: 2026-03-02 16:45:04
+  next_render_at: 2026-03-02 16:45:04
+  battery_level: 1
+  firmware_version: MyString
+  claimed_at: 2026-03-02 16:45:04
+
+two:
+  mac_address: MyString
+  api_key: MyString
+  name: MyString
+  user: two
+  refresh_interval_seconds: 1
+  timezone: MyString
+  last_seen_at: 2026-03-02 16:45:04
+  last_rendered_at: 2026-03-02 16:45:04
+  next_render_at: 2026-03-02 16:45:04
+  battery_level: 1
+  firmware_version: MyString
+  claimed_at: 2026-03-02 16:45:04
