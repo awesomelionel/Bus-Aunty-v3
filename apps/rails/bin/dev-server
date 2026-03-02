@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Wrapper to run the Rails server with correct PATH for pg and make
+export PATH="/opt/homebrew/Cellar/postgresql@16/16.13/bin:/usr/bin:/usr/local/bin:/bin:$PATH"
+exec /Users/lioneltan/.asdf/installs/ruby/3.3.6/bin/bundle exec rails server "$@"

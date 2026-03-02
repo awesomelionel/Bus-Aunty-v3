@@ -1,6 +1,7 @@
 source "https://rubygems.org"
 
 gem "rails", "~> 8.1.2"
+gem "connection_pool", "~> 2.4"  # 3.x has Ruby 3.3 syntax incompatibility
 gem "propshaft"
 gem "pg", "~> 1.1"
 gem "puma", ">= 5.0"
