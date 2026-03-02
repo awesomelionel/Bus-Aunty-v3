@@ -1,0 +1,27 @@
+# Rails
+apps/rails/.bundle/
+apps/rails/log/
+apps/rails/tmp/
+apps/rails/storage/
+apps/rails/node_modules/
+apps/rails/public/assets/
+apps/rails/.env
+apps/rails/.env.*.local
+apps/rails/coverage/
+
+# CF Worker
+apps/cf-gateway/node_modules/
+apps/cf-gateway/dist/
+apps/cf-gateway/.dev.vars
+apps/cf-gateway/wrangler.dev.toml
+
+# Firmware
+apps/firmware/build/
+apps/firmware/sdkconfig
+apps/firmware/sdkconfig.old
+apps/firmware/managed_components/
+
+# General
+.DS_Store
+*.log
+.env.local
