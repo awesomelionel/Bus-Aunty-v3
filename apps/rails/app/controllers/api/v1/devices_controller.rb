@@ -10,7 +10,7 @@ module Api
         device.firmware_version = params[:firmware]
         device.save!
 
-        DeviceRegisteredJob.perform_later(device.id) if device.previously_new_record?
+        DeviceRegisteredJob.perform_later(device.mac_address, device.firmware_version) if device.previously_new_record?
 
         render json: { api_key: device.api_key, registered: true }
       end

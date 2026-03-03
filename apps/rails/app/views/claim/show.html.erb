@@ -1,0 +1,50 @@
+<% content_for :title, "Claim a Device" %>
+
+<div style="max-width:500px;margin:0 auto;">
+  <h1 style="margin-bottom:24px;">Claim a Device</h1>
+
+  <% if @device.nil? %>
+    <form action="<%= claim_path %>" method="get" style="margin-bottom:32px;">
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-weight:bold;margin-bottom:6px;">MAC Address</label>
+        <input type="text" name="mac" value="<%= params[:mac] %>"
+               style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;font-family:monospace;"
+               placeholder="AA:BB:CC:DD:EE:FF">
+      </div>
+      <button type="submit"
+              style="background:#1a1a2e;color:#fff;padding:10px 20px;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">
+        Find Device
+      </button>
+    </form>
+
+    <% if params[:mac].present? %>
+      <div style="background:#f8d7da;color:#721c24;padding:12px 16px;border-radius:4px;">
+        No unclaimed device found with MAC address <strong><%= params[:mac] %></strong>.
+        Make sure the device has been powered on and connected to WiFi.
+      </div>
+    <% end %>
+  <% else %>
+    <div style="border:1px solid #ddd;border-radius:8px;padding:20px;margin-bottom:24px;">
+      <h2 style="font-size:1rem;margin:0 0 12px;color:#444;">Device Found</h2>
+      <table style="width:100%;font-size:0.9rem;">
+        <tr>
+          <td style="padding:4px 0;color:#888;width:140px;">MAC Address</td>
+          <td style="font-family:monospace;"><%= @device.mac_address %></td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#888;">Firmware</td>
+          <td><%= @device.firmware_version %></td>
+        </tr>
+        <% if @device.last_seen_at %>
+          <tr>
+            <td style="padding:4px 0;color:#888;">Last Seen</td>
+            <td><%= time_ago_in_words(@device.last_seen_at) %> ago</td>
+          </tr>
+        <% end %>
+      </table>
+    </div>
+
+    <%= button_to "Claim this device", claim_device_path(@device), method: :post,
+          style: "width:100%;background:#1a1a2e;color:#fff;padding:12px;border:none;border-radius:4px;cursor:pointer;font-size:1rem;" %>
+  <% end %>
+</div>

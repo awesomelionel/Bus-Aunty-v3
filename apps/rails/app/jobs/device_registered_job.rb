@@ -1,8 +1,13 @@
 class DeviceRegisteredJob < ApplicationJob
   queue_as :default
 
-  def perform(device_id)
-    # Phase 3 will flesh this out — trigger first render
-    Rails.logger.info "Device #{device_id} registered"
+  def perform(mac_address, firmware_version = nil)
+    device = Device.find_or_create_by!(mac_address: mac_address)
+
+    if firmware_version.present? && device.firmware_version != firmware_version
+      device.update!(firmware_version: firmware_version)
+    end
+
+    RenderDeviceJob.perform_later(device.id) if device.claimed?
   end
 end

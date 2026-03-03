@@ -9,9 +9,14 @@ Rails.application.routes.draw do
     end
   end
 
+  namespace :webhooks do
+    post "cf_events", to: "cf_events#receive"
+  end
+
   authenticated :user do
     resources :devices, only: [:index, :show] do
       post :claim, on: :member
+      resources :widgets, only: [:new, :create, :edit, :update, :destroy]
     end
     get "claim", to: "claim#show"
   end
