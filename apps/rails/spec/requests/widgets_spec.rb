@@ -48,7 +48,7 @@ RSpec.describe "Widgets", type: :request do
       sign_in_as(user)
       post "/devices/#{device.id}/widgets",
         params: { widget: { widget_type: "invalid_type", duration_seconds: 30 } }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "returns 404 for another user's device" do

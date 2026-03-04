@@ -27,7 +27,7 @@
       <strong style="font-size:1.1rem;">Bus Aunty</strong>
       <% if user_signed_in? %>
         <%= link_to "My Devices", devices_path, style: "color:#ccc;text-decoration:none;" %>
-        <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, style: "color:#ccc;text-decoration:none;margin-left:auto;" %>
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete, style: "background:none;border:none;color:#ccc;text-decoration:none;margin-left:auto;cursor:pointer;font-size:inherit;padding:0;" %>
       <% end %>
     </nav>
 

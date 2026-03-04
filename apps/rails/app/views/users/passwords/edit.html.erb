@@ -1,0 +1,23 @@
+<h2>Set new password</h2>
+
+<%= form_for(resource, as: resource_name, url: user_password_path, html: { method: :put }) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <%= f.hidden_field :reset_password_token %>
+
+  <div class="field">
+    <p><%= f.label :password, "New password" %></p>
+    <p><%= f.password_field :password, autofocus: true, autocomplete: "new-password", required: true %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password_confirmation, "Confirm new password" %></p>
+    <p><%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %></p>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Update password" %>
+  </div>
+<% end %>
+
+<%= render "users/shared/links" %>
