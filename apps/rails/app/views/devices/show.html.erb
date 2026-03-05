@@ -1,0 +1,62 @@
+<% content_for :title, @device.name.presence || @device.mac_address %>
+
+<div style="max-width:800px;margin:0 auto;">
+  <%= link_to "← My Devices", devices_path, style: "color:#666;text-decoration:none;font-size:0.9rem;" %>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:16px;margin-bottom:24px;">
+    <div>
+      <h1 style="margin:0 0 4px;"><%= @device.name.presence || @device.mac_address %></h1>
+      <div style="color:#666;font-size:0.85rem;font-family:monospace;"><%= @device.mac_address %></div>
+      <div style="color:#888;font-size:0.8rem;margin-top:4px;">
+        Firmware: <%= @device.firmware_version %>
+        <% if @device.battery_level %> &middot; Battery: <%= @device.battery_level %>%<% end %>
+        <% if @device.last_seen_at %> &middot; Last seen <%= time_ago_in_words(@device.last_seen_at) %> ago<% end %>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div>
+      <h2 style="font-size:1rem;margin-bottom:12px;">Current Display</h2>
+      <% if @device.current_image %>
+        <img src="<%= @device.current_image.image_url %>" alt="Current display"
+             style="width:100%;border:1px solid #ddd;border-radius:4px;">
+        <div style="color:#888;font-size:0.75rem;margin-top:4px;">
+          Rendered <%= time_ago_in_words(@device.last_rendered_at) %> ago
+        </div>
+      <% else %>
+        <div style="border:2px dashed #ccc;border-radius:4px;padding:24px;text-align:center;color:#888;">
+          No image rendered yet
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-size:1rem;margin:0;">Widgets</h2>
+        <%= link_to "+ Add Widget", new_device_widget_path(@device),
+              style: "background:#1a1a2e;color:#fff;padding:6px 12px;border-radius:4px;text-decoration:none;font-size:0.85rem;" %>
+      </div>
+
+      <% if @device.widgets.empty? %>
+        <div style="border:2px dashed #ccc;border-radius:4px;padding:24px;text-align:center;color:#888;">
+          No widgets yet. Add one to start displaying data.
+        </div>
+      <% else %>
+        <% @device.widgets.each do |widget| %>
+          <div style="border:1px solid #ddd;border-radius:6px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+            <div style="flex:1;">
+              <div style="font-weight:bold;font-size:0.9rem;"><%= widget.name.presence || widget.widget_type %></div>
+              <div style="color:#888;font-size:0.8rem;"><%= widget.widget_type %></div>
+            </div>
+            <%= link_to "Edit", edit_device_widget_path(@device, widget),
+                  style: "color:#1a1a2e;text-decoration:none;font-size:0.85rem;padding:4px 8px;border:1px solid #ddd;border-radius:4px;" %>
+            <%= button_to "Remove", device_widget_path(@device, widget), method: :delete,
+                  form: { style: "display:inline;" },
+                  style: "background:none;border:1px solid #dc3545;color:#dc3545;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:0.85rem;" %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

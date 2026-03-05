@@ -1,0 +1,17 @@
+<h2>Forgot your password?</h2>
+<p>Enter your email and we'll send you reset instructions.</p>
+
+<%= form_for(resource, as: resource_name, url: user_password_path, html: { method: :post }) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <div class="field">
+    <p><%= f.label :email %></p>
+    <p><%= f.email_field :email, autofocus: true, autocomplete: "email", required: true %></p>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Send reset instructions" %>
+  </div>
+<% end %>
+
+<%= render "users/shared/links" %>

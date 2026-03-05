@@ -1,0 +1,17 @@
+<h2>Sign in with Magic Link</h2>
+<p>Enter your email and we'll send you a sign-in link. No password needed.</p>
+
+<%= form_with url: magic_link_path, method: :post do |f| %>
+  <div style="margin-bottom:16px;">
+    <%= f.label :email, "Email address", style: "display:block;margin-bottom:4px;font-weight:bold;" %>
+    <%= f.email_field :email, required: true, autofocus: true,
+        style: "padding:8px 12px;border:1px solid #ccc;border-radius:4px;font-size:1rem;width:100%;max-width:320px;" %>
+  </div>
+  <%= f.submit "Send magic link",
+      style: "background:#1d4ed8;color:#fff;padding:10px 20px;border:none;border-radius:4px;font-size:1rem;cursor:pointer;" %>
+<% end %>
+
+<p style="margin-top:24px;">
+  <%= link_to "Sign in with password instead", new_user_session_path %>
+</p>
+

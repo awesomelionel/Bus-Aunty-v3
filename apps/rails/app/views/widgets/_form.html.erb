@@ -1,0 +1,88 @@
+<%= form_with model: [@device, @widget] do |f| %>
+  <% if @widget.errors.any? %>
+    <div style="background:#f8d7da;color:#721c24;padding:10px 14px;border-radius:4px;margin-bottom:16px;">
+      <% @widget.errors.full_messages.each do |msg| %>
+        <div><%= msg %></div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom:16px;">
+    <%= f.label :name, "Widget Name", style: "display:block;font-weight:bold;margin-bottom:4px;" %>
+    <%= f.text_field :name, style: "width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;", placeholder: "e.g. Morning Bus" %>
+  </div>
+
+  <div style="margin-bottom:16px;">
+    <%= f.label :widget_type, "Widget Type", style: "display:block;font-weight:bold;margin-bottom:4px;" %>
+    <%= f.select :widget_type,
+          [["Bus Timing", "bus_timing"], ["Clock", "clock"], ["Weather", "weather"], ["Custom Text", "custom_text"]],
+          {},
+          style: "width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;", id: "widget_type_select" %>
+  </div>
+
+  <div style="margin-bottom:16px;">
+    <%= f.label :duration_seconds, "Display Duration (seconds)", style: "display:block;font-weight:bold;margin-bottom:4px;" %>
+    <%= f.number_field :duration_seconds, value: @widget.duration_seconds || 30, min: 5,
+          style: "width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;" %>
+  </div>
+
+  <div id="config-bus_timing" class="config-section" style="margin-bottom:16px;">
+    <h3 style="font-size:0.95rem;margin-bottom:12px;color:#444;">Bus Timing Config</h3>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-weight:bold;margin-bottom:4px;">Bus Stop ID</label>
+      <input type="text" name="widget[config][bus_stop_id]"
+             value="<%= @widget.config&.dig('bus_stop_id') %>"
+             style="width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;"
+             placeholder="e.g. 83139">
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-weight:bold;margin-bottom:4px;">Service Number</label>
+      <input type="text" name="widget[config][service_no]"
+             value="<%= @widget.config&.dig('service_no') %>"
+             style="width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;"
+             placeholder="e.g. 107">
+    </div>
+  </div>
+
+  <div id="config-custom_text" class="config-section" style="margin-bottom:16px;display:none;">
+    <h3 style="font-size:0.95rem;margin-bottom:12px;color:#444;">Custom Text Config</h3>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-weight:bold;margin-bottom:4px;">Text</label>
+      <textarea name="widget[config][text]"
+                style="width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;height:80px;"
+                placeholder="Text to display"><%= @widget.config&.dig('text') %></textarea>
+    </div>
+  </div>
+
+  <div id="config-clock" class="config-section" style="margin-bottom:16px;display:none;">
+    <p style="color:#666;font-size:0.9rem;">Clock widget uses the device timezone. No additional config needed.</p>
+  </div>
+
+  <div id="config-weather" class="config-section" style="margin-bottom:16px;display:none;">
+    <p style="color:#666;font-size:0.9rem;">Weather widget uses the device location. No additional config needed.</p>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <%= f.submit @widget.new_record? ? "Add Widget" : "Save Changes",
+          style: "background:#1a1a2e;color:#fff;padding:10px 20px;border:none;border-radius:4px;cursor:pointer;font-size:1rem;" %>
+    <%= link_to "Cancel", device_path(@device), style: "padding:10px 20px;color:#666;text-decoration:none;" %>
+  </div>
+<% end %>
+
+<script>
+  (function() {
+    var select = document.getElementById('widget_type_select');
+    function showConfig(type) {
+      document.querySelectorAll('.config-section').forEach(function(el) {
+        el.style.display = 'none';
+      });
+      var section = document.getElementById('config-' + type);
+      if (section) section.style.display = 'block';
+    }
+    showConfig(select.value);
+    select.addEventListener('change', function() { showConfig(this.value); });
+  })();
+</script>

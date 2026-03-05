@@ -23,6 +23,27 @@
   </head>
 
   <body>
-    <%= yield %>
+    <nav style="background:#1a1a2e;color:#fff;padding:12px 24px;display:flex;align-items:center;gap:24px;">
+      <strong style="font-size:1.1rem;">Bus Aunty</strong>
+      <% if user_signed_in? %>
+        <%= link_to "My Devices", devices_path, style: "color:#ccc;text-decoration:none;" %>
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete, style: "background:none;border:none;color:#ccc;text-decoration:none;margin-left:auto;cursor:pointer;font-size:inherit;padding:0;" %>
+      <% end %>
+    </nav>
+
+    <% if notice.present? %>
+      <div style="background:#d4edda;color:#155724;padding:10px 24px;border-bottom:1px solid #c3e6cb;">
+        <%= notice %>
+      </div>
+    <% end %>
+    <% if alert.present? %>
+      <div style="background:#f8d7da;color:#721c24;padding:10px 24px;border-bottom:1px solid #f5c6cb;">
+        <%= alert %>
+      </div>
+    <% end %>
+
+    <main style="padding:24px;">
+      <%= yield %>
+    </main>
   </body>
 </html>
