@@ -1,0 +1,36 @@
+<% content_for :title, "My Devices" %>
+
+<div style="max-width:900px;margin:0 auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    <h1 style="margin:0;">My Devices</h1>
+    <span style="color:#888;font-size:0.9rem;"><%= @devices.count %> device<%= "s" if @devices.count != 1 %></span>
+  </div>
+
+  <% if @devices.empty? %>
+    <div style="text-align:center;padding:48px;border:2px dashed #ccc;border-radius:8px;color:#666;">
+      <p style="font-size:1.1rem;margin-bottom:16px;">No devices yet.</p>
+      <p>Power on your device and scan the QR code to claim it, or <%= link_to "claim manually", claim_page_path %>.</p>
+    </div>
+  <% else %>
+    <div style="display:grid;gap:16px;">
+      <% @devices.each do |device| %>
+        <div style="border:1px solid #ddd;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:16px;" id="<%= dom_id(device) %>">
+          <div style="flex:1;">
+            <div style="font-weight:bold;font-size:1rem;"><%= device.name.presence || device.mac_address %></div>
+            <div style="color:#666;font-size:0.8rem;font-family:monospace;margin-top:2px;"><%= device.mac_address %></div>
+            <% if device.last_seen_at %>
+              <div style="color:#888;font-size:0.8rem;margin-top:4px;">Last seen <%= time_ago_in_words(device.last_seen_at) %> ago</div>
+            <% end %>
+          </div>
+          <% if device.battery_level %>
+            <div style="text-align:center;min-width:50px;">
+              <div style="font-weight:bold;"><%= device.battery_level %>%</div>
+              <div style="font-size:0.7rem;color:#888;">battery</div>
+            </div>
+          <% end %>
+          <%= link_to "Configure", device_path(device), style: "background:#f0f0f0;color:#333;padding:8px 14px;border-radius:4px;text-decoration:none;font-size:0.9rem;" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

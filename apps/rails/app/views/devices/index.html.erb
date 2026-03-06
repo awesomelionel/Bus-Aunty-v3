@@ -3,13 +3,13 @@
 <div style="max-width:800px;margin:0 auto;">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
     <h1 style="margin:0;">My Devices</h1>
-    <%= link_to "Claim a device", claim_path, style: "background:#1a1a2e;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;" %>
+    <%= link_to "Claim a device", claim_page_path, style: "background:#1a1a2e;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;" %>
   </div>
 
   <% if @devices.empty? %>
     <div style="text-align:center;padding:48px;border:2px dashed #ccc;border-radius:8px;color:#666;">
       <p style="font-size:1.1rem;margin-bottom:16px;">No devices claimed yet.</p>
-      <p>Scan the QR code on your e-ink device or <%= link_to "claim one manually", claim_path %>.</p>
+      <p>Scan the QR code on your e-ink device or <%= link_to "claim one manually", claim_page_path %>.</p>
     </div>
   <% else %>
     <% @devices.each do |device| %>

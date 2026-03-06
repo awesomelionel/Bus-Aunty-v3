@@ -5,12 +5,14 @@ class ImageRenderer
   # Returns a singleton Ferrum browser instance.
   # Uses a persistent process with multiple tabs (not one process per render).
   def self.browser
-    @browser ||= Ferrum::Browser.new(
+    opts = {
       headless: true,
       window_size: [WIDTH, HEIGHT],
       timeout: 15,
       browser_options: { "no-sandbox": nil },
-    )
+    }
+    opts[:browser_path] = ENV["BROWSER_PATH"] if ENV["BROWSER_PATH"].present?
+    @browser ||= Ferrum::Browser.new(**opts)
   end
 
   # Renders the HTML for a device's widgets into a 1-bit grayscale PNG.

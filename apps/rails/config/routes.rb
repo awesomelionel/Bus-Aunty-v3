@@ -15,11 +15,17 @@ Rails.application.routes.draw do
   end
 
   authenticated :user do
-    resources :devices, only: [:index, :show] do
-      post :claim, on: :member
+    root to: "dashboard#index", as: :authenticated_root
+
+    resources :devices, only: [:index, :show, :edit, :update] do
+      member do
+        post :claim
+        post :render_now
+        get  :preview
+      end
       resources :widgets, only: [:new, :create, :edit, :update, :destroy]
     end
-    get "claim", to: "claim#show"
+    get "claim", to: "claim#show", as: :claim_page
   end
 
   namespace :internal do

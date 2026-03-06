@@ -4,7 +4,7 @@
   <h1 style="margin-bottom:24px;">Claim a Device</h1>
 
   <% if @device.nil? %>
-    <form action="<%= claim_path %>" method="get" style="margin-bottom:32px;">
+    <form action="<%= claim_page_path %>" method="get" style="margin-bottom:32px;">
       <div style="margin-bottom:16px;">
         <label style="display:block;font-weight:bold;margin-bottom:6px;">MAC Address</label>
         <input type="text" name="mac" value="<%= params[:mac] %>"

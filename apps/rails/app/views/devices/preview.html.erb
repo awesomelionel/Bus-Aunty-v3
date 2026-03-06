@@ -1,0 +1,20 @@
+<% content_for :title, "Preview — #{@device.name.presence || @device.mac_address}" %>
+
+<div style="max-width:600px;margin:0 auto;">
+  <%= link_to "← Back to device", device_path(@device), style: "color:#666;text-decoration:none;font-size:0.9rem;" %>
+  <h1 style="margin:16px 0 24px;">Current Image</h1>
+
+  <% if @image %>
+    <img src="<%= @image.image_url %>" alt="Current display"
+         style="width:100%;border:1px solid #ddd;border-radius:4px;">
+    <% if @device.last_rendered_at %>
+      <div style="color:#888;font-size:0.8rem;margin-top:8px;">
+        Rendered <%= time_ago_in_words(@device.last_rendered_at) %> ago
+      </div>
+    <% end %>
+  <% else %>
+    <div style="border:2px dashed #ccc;border-radius:8px;padding:48px;text-align:center;color:#888;">
+      No image rendered yet.
+    </div>
+  <% end %>
+</div>
